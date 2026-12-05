@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darshan B S | Full Stack Developer — Immersive 3D Portfolio</title>
+  <meta name="description" content="Cinematic laptop-first 3D WebGL portfolio of Darshan B S, Full Stack Developer from Bengaluru skilled in Python, Java, Django, FastAPI, SQL, and Supabase.">
+  <meta name="theme-color" content="#07080C">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Darshan B S — Full Stack Developer | Python, Java, SQL">
+  <meta property="og:description" content="Fly through a continuous 3D WebGL world: particle portrait, frosted-glass project tunnel, and morphing skills sculpture.">
+  <meta property="og:type" content="website">
+
+  <!-- Monogram SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080C'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%238B5CF6' stroke-width='3'/%3E%3Cpath d='M23 20h10c7 0 11 4.5 11 12s-4 12-11 12H23V20zm5 5v14h5c4 0 6-2.5 6-7s-2-7-6-7h-5z' fill='%23F2F5FA'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: JetBrains Mono + Syne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#static-fallback">Skip to content</a>
+
+  <!-- Fixed Full-Screen WebGL Canvas (decorative) -->
+  <canvas id="webgl-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- 800vh Scroll Space -->
+  <div id="scroll-spacer" class="scroll-spacer" aria-hidden="true"></div>
+
+  <!-- Custom Cursor & Faint Trail (pointer: fine only) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+  <canvas id="cursor-trail" class="cursor-trail" aria-hidden="true"></canvas>
+
+  <!-- Movie Title Reveal Overlay (replaces Entry Gate) -->
+  <div id="movie-intro" class="movie-intro" aria-label="Movie title introduction">
+    <div class="letterbox letterbox-top" aria-hidden="true"></div>
+    <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+    <div class="movie-flare" id="movie-flare" aria-hidden="true"></div>
+    <div class="movie-title-stage" id="movie-title-stage">
+      <p class="movie-kicker" id="movie-kicker">DARSHAN B S PRESENTS</p>
+      <h1 class="movie-title-name" id="movie-title-name">DARSHAN B S</h1>
+      <p class="movie-title-sub" id="movie-title-sub">Full Stack Developer &middot; Python | Java | SQL</p>
+    </div>
+  </div>
+
+  <!-- Intro Skip Button -->
+  <button type="button" id="skip-intro-btn" class="skip-intro-btn" hidden>Skip intro -&gt;</button>
+
+  <!-- Top-Left Monogram -->
+  <a href="#hero" id="top-monogram" class="top-monogram" aria-label="Darshan B S home">D</a>
+
+  <!-- Top-Right Glass Pill Nav: WORK ---- CONTACT -->
+  <nav class="top-pill-nav" aria-label="Scene navigation">
+    <button type="button" class="pill-nav-btn" data-jump-p="0.06">WORK</button>
+    <span class="pill-dash" aria-hidden="true">----</span>
+    <button type="button" class="pill-nav-btn" data-jump-p="0.20">ABOUT</button>
+    <span class="pill-dash" aria-hidden="true">--</span>
+    <button type="button" class="pill-nav-btn" data-jump-p="0.41">PROJECTS</button>
+    <span class="pill-dash" aria-hidden="true">--</span>
+    <button type="button" class="pill-nav-btn" data-jump-p="0.66">LAB</button>
+    <span class="pill-dash" aria-hidden="true">----</span>
+    <button type="button" class="pill-nav-btn" data-jump-p="0.96">CONTACT</button>
+  </nav>
+
+  <!-- Bottom-Left Monospace Menu -->
+  <aside class="left-menu" id="left-menu" aria-label="Quick category filter">
+    <p class="left-menu-title">WHAT ARE YOU LOOKING FOR?</p>
+    <ul class="left-menu-list">
+      <li><button type="button" data-jump-p="0.32">-&gt; FULL-STACK APPS</button></li>
+      <li><button type="button" data-jump-p="0.46">-&gt; AI ASSISTANTS</button></li>
+      <li><button type="button" data-jump-p="0.66">-&gt; DATA AND VISUALISATION</button></li>
+      <li><button type="button" data-jump-p="0.39">-&gt; ROUTING AND LOGISTICS</button></li>
+    </ul>
+    <button type="button" id="ask-me-btn" class="ask-me-pill">ASK ME ANYTHING...</button>
+    <div id="ask-me-panel" class="ask-me-panel glass-panel" hidden>
+      <a href="mailto:darshanbs2907@gmail.com">darshanbs2907@gmail.com</a>
+      <a href="https://linkedin.com/in/darshan-b-s-024331334" target="_blank" rel="noopener noreferrer">linkedin.com/in/darshan-b-s-024331334</a>
+    </div>
+  </aside>
+
+  <!-- Right-Edge Slim Scroll Progress Line with 7 Scene Ticks -->
+  <aside class="right-progress" aria-label="Scroll progress">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-ticks">
+      <button type="button" class="tick-dot" data-jump-p="0.00" title="0 Intro"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.06" title="1 Hero"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.20" title="2 About"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.41" title="3 Projects"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.66" title="4 Lab"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.84" title="5 Journey"></button>
+      <button type="button" class="tick-dot" data-jump-p="0.96" title="6 Contact"></button>
+    </div>
+  </aside>
+
+  <!-- Bottom-Right Sound Toggle & Volume Slider (default 30%) -->
+  <aside id="sound-hud" class="sound-hud glass-panel" aria-label="Audio controls">
+    <button type="button" id="sound-toggle-btn" class="sound-toggle-btn" aria-pressed="false">Muted</button>
+    <label class="sr-only" for="sound-volume">Volume</label>
+    <input type="range" id="sound-volume" class="sound-volume" min="0" max="100" value="30" aria-label="Master volume">
+  </aside>
+
+  <!-- Scene HUD Overlays (active in WebGL mode, real accessible DOM) -->
+  <div id="scene-overlays" class="scene-overlays">
+    <!-- Scene 1: Hero -->
+    <section id="scene-hero-ui" class="hud-scene" data-scene-ui="hero" hidden>
+      <div class="hero-overlay-inner">
+        <p class="hero-decode mono-decode" id="hero-title-decode" data-decode="FULL STACK DEVELOPER">FULL STACK DEVELOPER</p>
+        <h2 class="hero-display-name">DARSHAN B S</h2>
+        <p class="hero-meta-sub">Python, Java, SQL &middot; Bengaluru, Karnataka, India</p>
+        <p class="hero-caption">Seeking an entry-level Software Developer, Full Stack Developer or Data Analyst role.</p>
+      </div>
+    </section>
+
+    <!-- Scene 2: About -->
+    <section id="scene-about-ui" class="hud-scene" data-scene-ui="about" hidden>
+      <div class="about-glass-card glass-panel">
+        <span class="mono-kicker">// PROFESSIONAL SUMMARY</span>
+        <p class="about-summary-decode" id="about-summary-decode" data-decode="Computer Science undergraduate and Full Stack Developer with internship experience building a full-stack application end to end, from database design and authentication to UI integration. Skilled in Python, Java, Django, FastAPI, SQL and Supabase (PostgreSQL), with a growing interest in data analysis and visualisation. Applies data structures and algorithms to real-world routing and logistics problems. Seeking an entry-level Software Developer, Full Stack Developer or Data Analyst role.">
+          Computer Science undergraduate and Full Stack Developer with internship experience building a full-stack application end to end, from database design and authentication to UI integration. Skilled in Python, Java, Django, FastAPI, SQL and Supabase (PostgreSQL), with a growing interest in data analysis and visualisation. Applies data structures and algorithms to real-world routing and logistics problems. Seeking an entry-level Software Developer, Full Stack Developer or Data Analyst role.
+        </p>
+      </div>
+    </section>
+
+    <!-- Scene 3: Project Glass Card Overlays (projected from 3D cards) -->
+    <section id="scene-projects-ui" class="hud-scene" data-scene-ui="projects" hidden>
+      <article class="projected-card glass-panel" data-card-overlay="0">
+        <span class="card-num">01</span>
+        <h3 class="card-title" data-decode="EXPENSE TRACKER">EXPENSE TRACKER</h3>
+        <p class="card-desc">Personal Finance Web App &middot; Oct 2025 - Jan 2026. Developed a full-stack web app with relational tables for users, transactions and categories, Supabase auth, and real-time spending summaries.</p>
+        <div class="card-tags"><span>Supabase</span><span>SQL</span><span>Full Stack Web Development</span></div>
+        <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer" class="card-open-btn">OPEN -&gt;</a>
+      </article>
+
+      <article class="projected-card glass-panel" data-card-overlay="1">
+        <span class="card-num">02</span>
+        <h3 class="card-title" data-decode="CAMPUSRIDE">CAMPUSRIDE</h3>
+        <p class="card-desc">Student Carpooling Platform &middot; Feb 2026. Designed and built a carpooling platform for college students using Django, Leaflet.js interactive route maps, and Dijkstra's algorithm.</p>
+        <div class="card-tags"><span>Python</span><span>Django</span><span>Leaflet.js</span><span>Dijkstra's Algorithm</span></div>
+        <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer" class="card-open-btn">OPEN -&gt;</a>
+      </article>
+
+      <article class="projected-card glass-panel" data-card-overlay="2">
+        <span class="card-num">03</span>
+        <h3 class="card-title" data-decode="YOJANASAATHI">YOJANASAATHI</h3>
+        <p class="card-desc">AI-Powered Government Welfare Scheme Assistant &middot; RV College Hackathon (36 hrs). LangGraph workflow with multilingual responses (English, Hindi, Kannada) and JSON Logic eligibility engine.</p>
+        <div class="card-tags"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Pydantic</span><span>JSON Logic</span><span>Regular Expressions</span></div>
+        <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer" class="card-open-btn">OPEN -&gt;</a>
+      </article>
+
+      <article class="projected-card glass-panel" data-card-overlay="3">
+        <span class="card-num">04</span>
+        <h3 class="card-title" data-decode="AI-POWERED SUPPLY CHAIN OPTIMIZATION">AI-POWERED SUPPLY CHAIN OPTIMIZATION</h3>
+        <p class="card-desc">2026 - 2027. Real-time supply chain monitoring system combining IoT sensor data, AI spoilage prediction, YOLO vision monitoring, and Dijkstra's algorithm.</p>
+        <div class="card-tags"><span>IoT Sensors</span><span>YOLO</span><span>Dijkstra's Algorithm</span><span>AI/ML</span></div>
+        <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer" class="card-open-btn">OPEN -&gt;</a>
+      </article>
+    </section>
+
+    <!-- Scene 4: The Lab -->
+    <section id="scene-lab-ui" class="hud-scene" data-scene-ui="lab" hidden>
+      <div class="lab-split-ui">
+        <div class="lab-skill-panel glass-panel">
+          <span class="mono-kicker">// TECHNICAL SKILLS</span>
+          <h3 id="lab-active-word" class="lab-active-word">PYTHON</h3>
+          <p id="lab-skill-group" class="lab-skill-group">Programming Languages: Python, Java, SQL</p>
+        </div>
+        <article class="lab-exp-panel glass-panel">
+          <span class="mono-kicker">// PROFESSIONAL EXPERIENCE</span>
+          <h3>Full Stack Development Intern, Visonet</h3>
+          <p class="lab-exp-date">Bengaluru, India &middot; Oct 2025 - Jan 2026</p>
+          <p class="lab-exp-copy">
+            Built a full-stack Expense Tracker application from scratch, from requirements and database schema to a working UI. Designed the backend and data model using Supabase for real-time updates and secure authentication; visualised spending patterns over time and tested end to end with the team.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Scene 5: Journey -->
+    <section id="scene-journey-ui" class="hud-scene" data-scene-ui="journey" hidden>
+      <div class="journey-slabs-ui">
+        <article class="glass-panel slab-card">
+          <span class="mono-kicker">2023 - 2027</span>
+          <h3>Bachelor of Engineering (B.E.) in Computer Science and Engineering</h3>
+          <p>City Engineering College (VTU), Bengaluru | 7th Semester CGPA: 7.9</p>
+        </article>
+        <article class="glass-panel slab-card">
+          <span class="mono-kicker">PUC</span>
+          <h3>Pre-University Course (PUC)</h3>
+          <p>St. Francis Composite PU College: 57.33%</p>
+        </article>
+        <article class="glass-panel slab-card">
+          <span class="mono-kicker">SSLC &amp; Languages</span>
+          <h3>Secondary School Leaving Certificate (SSLC): 79.84%</h3>
+          <p>St. Mary's High School &middot; Languages: English, Kannada, Tamil, Hindi, Telugu</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Scene 6: Contact -->
+    <section id="scene-contact-ui" class="hud-scene" data-scene-ui="contact" hidden>
+      <div class="contact-ui-wrap glass-panel">
+        <h2 class="contact-headline">LET'S BUILD SOMETHING.</h2>
+        <div class="contact-btn-grid">
+          <a href="mailto:darshanbs2907@gmail.com" class="glass-contact-btn">Email &middot; darshanbs2907@gmail.com</a>
+          <a href="tel:+919353189063" class="glass-contact-btn">Phone &middot; +91 93531 89063</a>
+          <a href="https://linkedin.com/in/darshan-b-s-024331334" target="_blank" rel="noopener noreferrer" class="glass-contact-btn">LinkedIn &middot; linkedin.com/in/darshan-b-s-024331334</a>
+          <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer" class="glass-contact-btn">GitHub &middot; github.com/iamdarshanbs</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Full Real Content in DOM (Always SEO-accessible & Static Fallback for Reduced-Motion / No-WebGL) -->
+  <main id="static-fallback" class="static-fallback">
+    <section id="hero" class="fb-section">
+      <div class="fb-hero">
+        <img src="assets/darshan.jpg" alt="Darshan B S" class="fb-photo" width="220" height="220">
+        <div>
+          <p class="mono-kicker">FULL STACK DEVELOPER</p>
+          <h1>DARSHAN B S</h1>
+          <p>Full Stack Developer | Python, Java, SQL &middot; Bengaluru, Karnataka, India</p>
+          <p>Seeking an entry-level Software Developer, Full Stack Developer or Data Analyst role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-section">
+      <h2>Professional Summary</h2>
+      <p>Computer Science undergraduate and Full Stack Developer with internship experience building a full-stack application end to end, from database design and authentication to UI integration. Skilled in Python, Java, Django, FastAPI, SQL and Supabase (PostgreSQL), with a growing interest in data analysis and visualisation. Applies data structures and algorithms to real-world routing and logistics problems. Seeking an entry-level Software Developer, Full Stack Developer or Data Analyst role.</p>
+    </section>
+
+    <section class="fb-section">
+      <h2>Technical Skills &amp; Professional Experience</h2>
+      <p><strong>Programming Languages:</strong> Python, Java, SQL | <strong>Backend &amp; Frameworks:</strong> Django, FastAPI, REST APIs, Pydantic, LangGraph | <strong>Frontend:</strong> HTML5, CSS3, Leaflet.js | <strong>Databases:</strong> Supabase (PostgreSQL), MySQL, Relational Database Design | <strong>Concepts:</strong> Data Structures and Algorithms, Authentication, Real-Time Data Sync, Data Visualisation, AI/ML | <strong>Tools:</strong> Git, GitHub, VS Code, Microsoft Excel</p>
+      <p><strong>Full Stack Development Intern, Visonet (Bengaluru, India), Oct 2025 - Jan 2026:</strong> Built a full-stack Expense Tracker application from scratch, from requirements and database schema to a working user interface. Designed the backend and data model, and used Supabase for real-time database management and secure user authentication. Implemented features to record income and expenses, organise them by category and visualise spending patterns over time. Kept the UI and database in sync with real-time updates, so changes appeared instantly without manual refresh. Collaborated with the team, testing end to end and catching integration issues before release.</p>
+    </section>
+
+    <section class="fb-section">
+      <h2>Projects</h2>
+      <ul>
+        <li><strong>Expense Tracker, Personal Finance Web App</strong> (Oct 2025 - Jan 2026): Supabase, SQL, Full Stack Web Development. Developed a full-stack web app that helps users manage and visualise personal finances in one place. Modelled relational tables for users, transactions and categories; used Supabase authentication so each user sees only their own data. Added real-time data sync and visual summaries of spending by category and over time.</li>
+        <li><strong>CampusRide, Student Carpooling Platform</strong> (Feb 2026): Python, Django, Leaflet.js, Dijkstra's Algorithm. Designed and built a carpooling platform for college students using Django, with Leaflet.js for interactive route maps. Applied Dijkstra's algorithm to suggest the most efficient routes, reducing average commute time for riders.</li>
+        <li><strong>YojanaSaathi, AI-Powered Government Welfare Scheme Assistant</strong> (RV College Hackathon, 36 hrs): Python, FastAPI, LangGraph, Pydantic, JSON Logic, Regular Expressions. Developed an AI conversational assistant that helps citizens discover government welfare schemes by collecting personal details and checking eligibility against configurable rules. Implemented a LangGraph workflow with automated profile extraction, multilingual responses (English, Hindi, Kannada) and dynamic follow-up questions. Designed a JSON Logic eligibility engine covering multiple scheme categories, with personalised document checklists.</li>
+        <li><strong>AI-Powered Supply Chain Optimization</strong> (2026 - 2027): IoT Sensors, YOLO, Dijkstra's Algorithm, AI/ML. Built a real-time supply chain monitoring system combining IoT sensor data with an AI-based spoilage prediction model. Used YOLO for vision-based monitoring and Dijkstra's algorithm to optimise delivery routes and cut logistics time.</li>
+      </ul>
+    </section>
+
+    <section class="fb-section">
+      <h2>Education</h2>
+      <ul>
+        <li>Bachelor of Engineering (B.E.) in Computer Science and Engineering, City Engineering College (VTU), Bengaluru (2023 - 2027) | 7th Semester CGPA: 7.9</li>
+        <li>Pre-University Course (PUC), St. Francis Composite PU College: 57.33%</li>
+        <li>Secondary School Leaving Certificate (SSLC), St. Mary's High School: 79.84%</li>
+        <li>Languages: English, Kannada, Tamil, Hindi, Telugu</li>
+      </ul>
+    </section>
+
+    <section class="fb-section">
+      <h2>Let's Build Something</h2>
+      <p>
+        <a href="mailto:darshanbs2907@gmail.com">darshanbs2907@gmail.com</a> |
+        <a href="tel:+919353189063">+91 93531 89063</a> |
+        <a href="https://linkedin.com/in/darshan-b-s-024331334" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+        <a href="https://github.com/iamdarshanbs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Pinned CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
